@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קולאור · סיפורים ופודקאסטים לילדים ולנוער</title>
+<meta name="description" content="קולאור: סיפורים מונפשים לילדים ופודקסתניא, פודקאסט התניא לנוער. צופים מכל מכשיר, ומתקינים כאפליקציה.">
+<meta name="theme-color" content="#0B1636">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="קולאור">
+<meta property="og:description" content="סיפורים ופודקאסטים לילדים ולנוער">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:locale" content="he_IL">
+<script>
+/* apply saved theme + accessibility prefs before first paint */
+(function(){try{var t=localStorage.getItem('kolor_theme');if(t)document.documentElement.setAttribute('data-theme',t);
+var raw=localStorage.getItem('kolor_a11y_v1');if(raw){var p=JSON.parse(raw),c=document.documentElement.classList;
+c.toggle('a11y-links',!!p.links);c.toggle('a11y-contrast',!!p.contrast);c.toggle('a11y-font',!!p.font);c.toggle('a11y-motion',!!p.motion);c.toggle('a11y-cursor',!!p.cursor);
+c.toggle('a11y-text-115',p.text===115);c.toggle('a11y-text-130',p.text===130);c.toggle('a11y-text-150',p.text===150);c.toggle('a11y-lines',!!p.lines);}}catch(e){}
+/* cinematic logo intro (skipped when motion is reduced) */
+var h=document.documentElement;try{if(!h.classList.contains('a11y-motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('intro');setTimeout(function(){if(h.classList.contains('intro')){h.classList.remove('intro');h.classList.add('introdone')}},7500)}}catch(e){}})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">דלג לתוכן הראשי</a>
+<div class="progress" aria-hidden="true"><span id="prog"></span></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a href="#hero" class="brand" aria-label="קולאור, חזרה לראש העמוד"><img src="img/logo-kolor.png" alt="" width="140" height="61"></a>
+    <nav aria-label="ניווט ראשי" class="nav">
+      <a href="#episodes">פרקים</a>
+      <a href="chumash.html">חומש יומי</a>
+      <a href="tanya.html">תניא יומי</a>
+      <a href="podcastanya.html">פודקסתניא</a>
+      <a href="kolor.html">סיפורים</a>
+      <a href="#about">עלינו</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn install-btn" type="button" data-install hidden aria-label="התקנת האפליקציה">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg><span>התקנה</span>
+      </button>
+      <button class="icon-btn" type="button" id="themeBtn" aria-label="מעבר למצב בהיר">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="hero-in">
+      <h1 id="heroTitle" class="sr-only">קולאור</h1>
+      <div class="logo-stage" aria-hidden="true">
+        <div class="logo-glow"></div>
+        <img src="img/logo-kolor.png" alt="" class="logo-img" width="900" height="394">
+        <svg class="logo-line" viewBox="0 0 900 120" preserveAspectRatio="none"><path d="M60 70 C 260 10, 640 120, 840 50" /></svg>
+        <span class="spark" style="--d:0s;--x:12%;--y:18%"></span><span class="spark" style="--d:.6s;--x:86%;--y:28%"></span>
+        <span class="spark" style="--d:1.2s;--x:52%;--y:6%"></span><span class="spark" style="--d:1.8s;--x:30%;--y:78%"></span>
+      </div>
+      <p class="tagline reveal">סיפורים ופודקאסטים <span class="gold">לילדים ולנוער</span></p>
+      <p class="sub reveal">קול של אור, בכל בית. צופים, מקשיבים, ומרגישים בבית.</p>
+      <div class="cta reveal">
+        <a class="btn btn-gold" href="#episodes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>לצפייה בפרקים</a>
+        <button class="btn btn-ghost" type="button" data-install hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>התקנה כאפליקציה</button>
+      </div>
+    </div>
+    <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+      <path class="h1" d="M0 150 C 240 70 420 200 720 130 C 1000 70 1200 170 1440 110 L1440 260 L0 260Z"/>
+      <path class="h2" d="M0 190 C 260 130 520 230 780 175 C 1040 125 1240 210 1440 160 L1440 260 L0 260Z"/>
+      <path class="h3" d="M0 225 C 300 180 600 255 900 215 C 1150 185 1300 240 1440 210 L1440 260 L0 260Z"/>
+    </svg>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="band-track"><span>סיפורים ✦ פודקסתניא ✦ תניא יומי לילדים ✦ חומש וספר המצוות ✦ יעלי ויוני ✦ שירה ואיתן ✦ קול של אור ✦&nbsp;</span><span>סיפורים ✦ פודקסתניא ✦ תניא יומי לילדים ✦ חומש וספר המצוות ✦ יעלי ויוני ✦ שירה ואיתן ✦ קול של אור ✦&nbsp;</span></div>
+  </div>
+
+  <!-- EPISODES -->
+  <section class="sec" id="episodes" aria-labelledby="epTitle">
+    <div class="bigwords" aria-hidden="true" data-words="סיפור • אור • קול • סיפור • אור • קול"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">פרקים חדשים</p>
+      <h2 id="epTitle" class="h2 reveal">מה צופים היום?</h2>
+      <div class="filters reveal" role="group" aria-label="סינון לפי סדרה">
+        <button type="button" class="chip on" data-filter="all" aria-pressed="true">הכול</button>
+        <button type="button" class="chip" data-filter="chumash" aria-pressed="false">חומש וספר המצוות</button>
+        <button type="button" class="chip" data-filter="tanya" aria-pressed="false">תניא יומי לילדים</button>
+        <button type="button" class="chip" data-filter="kolor" aria-pressed="false">קולאור · סיפורים</button>
+        <button type="button" class="chip" data-filter="podcastanya" aria-pressed="false">פודקסתניא</button>
+      </div>
+      <ul class="grid" id="grid">
+        <li class="card reveal" data-series="chumash">
+          <button type="button" class="card-btn" data-video="media/chumash-ep1.mp4" data-poster="media/chumash-ep1.jpg" data-title="חומש וספר המצוות לילדים · כ׳ טבת: הסנה הבוער" data-page="chumash.html#chumash-ep1">
+            <span class="thumb"><img src="media/chumash-ep1.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur" data-dur="chumash-ep1">2:48</span></span>
+            <span class="meta">
+              <span class="badge b-chu">חומש וספר המצוות · חדש!</span>
+              <span class="ct">כ׳ טבת: הסנה הבוער</span>
+              <span class="cd">משה והסנה שבוער ולא נשרף, ושתי מצוות מספר המצוות. לכל המשפחה.</span>
+            </span>
+          </button>
+        </li>
+        <li class="card reveal" data-series="tanya">
+          <button type="button" class="card-btn" data-video="media/tanya-ep2.mp4" data-poster="media/tanya-ep2.jpg" data-title="תניא יומי לילדים · כ׳ כיסלו: חמישה חלקים לתניא" data-page="tanya.html#tanya-ep2">
+            <span class="thumb"><img src="media/tanya-ep2.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur" data-dur="tanya-ep2">1:50</span></span>
+            <span class="meta">
+              <span class="badge b-tan">תניא יומי לילדים</span>
+              <span class="ct">כ׳ כיסלו: חמישה חלקים לתניא</span>
+              <span class="cd">ההסכמה של שלושת הבנים, וסופרים יחד את חלקי התניא. לכל המשפחה.</span>
+            </span>
+          </button>
+        </li>
+        <li class="card reveal" data-series="tanya">
+          <button type="button" class="card-btn" data-video="media/tanya-ep1.mp4" data-poster="media/tanya-ep1.jpg" data-title="תניא יומי לילדים · י״ט כיסלו: שער התניא" data-page="tanya.html#tanya-ep1">
+            <span class="thumb"><img src="media/tanya-ep1.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur" data-dur="tanya-ep1">2:28</span></span>
+            <span class="meta">
+              <span class="badge b-tan">תניא יומי לילדים</span>
+              <span class="ct">י״ט כיסלו: שער התניא</span>
+              <span class="cd">מתחילים את התניא מחדש: שני השמות, הפסוק וההסכמות. לכל המשפחה.</span>
+            </span>
+          </button>
+        </li>
+        <li class="card reveal" data-series="podcastanya">
+          <button type="button" class="card-btn" data-video="media/podcastanya-ep2.mp4" data-poster="media/podcastanya-ep2.jpg" data-title="פודקסתניא · פרק 2: הֱיֵה בעיניך כרשע?" data-page="podcastanya.html#podcastanya-ep2">
+            <span class="thumb"><img src="media/podcastanya-ep2.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur" data-dur="podcastanya-ep2">3:58</span></span>
+            <span class="meta">
+              <span class="badge b-pod">פודקסתניא · פרק 2 · חדש!</span>
+              <span class="ct">הֱיֵה בעיניך כרשע?</span>
+              <span class="cd">שירה ואיתן מגלים שאות אחת משנה הכול, ופוגשים את הבינוני. לגילאי 9–15.</span>
+            </span>
+          </button>
+        </li>
+        <li class="card reveal" data-series="kolor">
+          <button type="button" class="card-btn" data-video="media/kolor-ep1.mp4" data-poster="media/kolor-ep1.jpg" data-title="אדמו״ר הזקן והתינוק שבכה" data-page="kolor.html#kolor-ep1">
+            <span class="thumb"><img src="media/kolor-ep1.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur" data-dur="kolor-ep1">1:42</span></span>
+            <span class="meta">
+              <span class="badge b-kolor">קולאור · סיפור</span>
+              <span class="ct">אדמו״ר הזקן והתינוק שבכה</span>
+              <span class="cd">יעלי מספרת סיפור על אדמו״ר הזקן, בכי של תינוק, ולב שיודע לשמוע. לגילאי 3–7.</span>
+            </span>
+          </button>
+        </li>
+        <li class="card reveal" data-series="podcastanya">
+          <button type="button" class="card-btn" data-video="media/podcastanya-ep1.mp4" data-poster="media/podcastanya-ep1.jpg" data-title="פודקסתניא · פרק 1: תניא פרק א׳" data-page="podcastanya.html#podcastanya-ep1">
+            <span class="thumb"><img src="media/podcastanya-ep1.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur" data-dur="podcastanya-ep1">4:00</span></span>
+            <span class="meta">
+              <span class="badge b-pod">פודקסתניא · פרק 1</span>
+              <span class="ct">תניא פרק א׳: דימוי עצמי ושאיפות</span>
+              <span class="cd">שירה ואיתן מדברים על הפרק הראשון בתניא, עם דוגמאות מהחיים. לגילאי 9–15.</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERIES -->
+  <section class="sec sec-alt" id="series" aria-labelledby="seriesTitle">
+    <svg class="wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 60 C 240 10 480 90 720 50 C 960 10 1200 80 1440 40 L1440 0 L0 0Z"/><path class="w2" d="M0 35 C 260 75 520 5 780 40 C 1040 75 1240 15 1440 30 L1440 0 L0 0Z"/></svg>
+    <div class="bigwords" aria-hidden="true" data-words="קולאור • פודקסתניא • קולאור • פודקסתניא"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">הסדרות</p>
+      <h2 id="seriesTitle" class="h2 reveal">ארבעה עולמות, אור אחד</h2>
+      <div class="series">
+        <article class="s-card reveal" aria-labelledby="s4">
+          <div class="s-art" style="background-image:url(img/chumash-key.jpg)" aria-hidden="true"></div>
+          <img src="img/logo-chumash.png" alt="" class="s-logo" width="320" height="65">
+          <h3 id="s4">חומש וספר המצוות לילדים</h3>
+          <p class="s-age">לכל המשפחה</p>
+          <p>החומש היומי וספר המצוות, עם ציורים שמצטיירים מול העיניים. הכול לפי דף חת״ת לילדים.</p>
+          <a class="link-btn" href="chumash.html">לעמוד הסדרה ←</a>
+        </article>
+        <article class="s-card reveal" aria-labelledby="s3">
+          <div class="s-art" style="background-image:url(img/tanya-key.jpg)" aria-hidden="true"></div>
+          <img src="img/logo-tanya.png" alt="" class="s-logo" width="320" height="75">
+          <h3 id="s3">תניא יומי לילדים</h3>
+          <p class="s-age">לכל המשפחה</p>
+          <p>קטע קטן מהתניא כל יום, עם ציורים שמצטיירים מול העיניים. הכול לפי דף חת״ת לילדים.</p>
+          <a class="link-btn" href="tanya.html">לעמוד הסדרה ←</a>
+        </article>
+        <article class="s-card reveal" aria-labelledby="s1">
+          <div class="s-art" style="background-image:url(img/house.jpg)" aria-hidden="true"></div>
+          <img src="img/logo-kolor.png" alt="" class="s-logo" width="320" height="140">
+          <h3 id="s1">קולאור</h3>
+          <p class="s-age">לגילאי 3–7</p>
+          <p>סיפורים מונפשים עם יעלי ויוני: סיפורי צדיקים, תנ״ך וחז״ל, ומידות טובות. הכול לפי המקורות, בשפה שכל ילד מבין.</p>
+          <a class="link-btn" href="kolor.html">לעמוד הסדרה ←</a>
+        </article>
+        <article class="s-card reveal" aria-labelledby="s2">
+          <div class="s-art" style="background-image:url(img/studio.jpg)" aria-hidden="true"></div>
+          <img src="img/logo-podcastanya.png" alt="" class="s-logo" width="320" height="138">
+          <h3 id="s2">פודקסתניא</h3>
+          <p class="s-age">לגילאי 9–15</p>
+          <p>פודקאסט התניא: שירה ואיתן לוקחים פרק מהתניא ובודקים מה הוא אומר לנו היום, בכיתה, בבית ובמגרש.</p>
+          <a class="link-btn" href="podcastanya.html">לעמוד הסדרה ←</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap about">
+      <div class="about-art reveal" aria-hidden="true"><img src="img/cradle.jpg" alt="" loading="lazy" width="360" height="640"></div>
+      <div class="about-txt">
+        <p class="eyebrow reveal">עלינו</p>
+        <h2 id="aboutTitle" class="h2 reveal">קול + אור = קולאור</h2>
+        <p class="reveal">קולאור נולד מהרצון לתת לילדים ולנוער תוכן יהודי שמח, חכם ומאיר. כל ילד מבין, וכל משפחה מרגישה בבית.</p>
+        <ul class="feats reveal">
+          <li><span class="fi" aria-hidden="true">✦</span>כל סיפור לפי מקור, עם ציון המקור בסוף הפרק</li>
+          <li><span class="fi" aria-hidden="true">✦</span>כתוביות מובנות בכל פרק</li>
+          <li><span class="fi" aria-hidden="true">✦</span>בלי פרסומות</li>
+          <li><span class="fi" aria-hidden="true">✦</span>עובד בטלפון, בטאבלט ובמחשב, ואפשר להתקין כאפליקציה</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="img/logo-kolor.png" alt="קולאור" width="150" height="66">
+    <nav aria-label="קישורים בתחתית העמוד" class="foot-links">
+      <a href="accessibility.html">הצהרת נגישות</a>
+      <button type="button" class="link-plain" data-install hidden>התקנה כאפליקציה</button>
+    </nav>
+    <p class="copy">© קולאור · כל הזכויות שמורות</p>
+  </div>
+</footer>
+
+<!-- video player -->
+<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle" hidden>
+  <div class="player-bg" data-close></div>
+  <div class="player-box">
+    <h2 id="playerTitle" class="player-title"></h2>
+    <video id="pv" controls playsinline preload="metadata"></video>
+    <a class="player-more" id="playerMore" href="#">לעמוד הפרק ←</a>
+    <button type="button" class="close-btn" data-close aria-label="סגירת הנגן">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+
+<!-- iOS install help -->
+<div class="player" id="iosHelp" role="dialog" aria-modal="true" aria-labelledby="iosTitle" hidden>
+  <div class="player-bg" data-close></div>
+  <div class="sheet">
+    <h2 id="iosTitle">התקנה באייפון ובאייפד</h2>
+    <ol>
+      <li>לוחצים על כפתור השיתוף <span aria-hidden="true">⬆︎</span> בתחתית הדפדפן Safari.</li>
+      <li>בוחרים "הוספה למסך הבית".</li>
+      <li>לוחצים "הוסף". קולאור יופיע על המסך כמו אפליקציה.</li>
+    </ol>
+    <button type="button" class="btn btn-gold" data-close>הבנתי</button>
+  </div>
+</div>
+
+<!-- accessibility widget -->
+<button type="button" id="a11yBtn" class="a11y-btn" aria-expanded="false" aria-controls="a11yPanel" aria-keyshortcuts="Alt+A" aria-label="תפריט נגישות (Alt+A)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0-3.5 6.5M12 15l3.5 6.5"/></svg>
+</button>
+<div id="a11yPanel" class="a11y-panel" role="dialog" aria-label="הגדרות נגישות" hidden>
+  <div class="a11y-head"><h2>נגישות</h2><button type="button" class="close-btn sm" id="a11yClose" aria-label="סגירת תפריט הנגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="a11y-grid">
+    <button type="button" data-a11y="text">גודל טקסט: <b>100%</b></button>
+    <button type="button" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+    <button type="button" data-a11y="font" aria-pressed="false">גופן קריא</button>
+    <button type="button" data-a11y="lines" aria-pressed="false">ריווח שורות</button>
+    <button type="button" data-a11y="cursor" aria-pressed="false">סמן גדול</button>
+    <button type="button" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" data-a11y="reset">איפוס</button>
+  </div>
+  <a href="accessibility.html" class="a11y-link">להצהרת הנגישות</a>
+</div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+<script src="fx.js" defer></script>
+<script src="intro.js" defer></script>
+</body>
+</html>
