@@ -11,7 +11,7 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* covers: live muted preview while in view */
-  const PREV = { 'media/kolor-ep1.mp4': 'media/kolor-ep1-preview.mp4', 'media/podcastanya-ep1.mp4': 'media/podcastanya-ep1-preview.mp4', 'media/podcastanya-ep2.mp4': 'media/podcastanya-ep2-preview.mp4', 'media/chumash-ep1.mp4': 'media/chumash-ep1-preview.mp4', 'media/tanya-ep1.mp4': 'media/tanya-ep1-preview.mp4', 'media/tanya-ep2.mp4': 'media/tanya-ep2-preview.mp4' };
+  const PREV = { 'media/kolor-ep1.mp4': 'media/kolor-ep1-preview.mp4', 'media/podcastanya-ep1.mp4': 'media/podcastanya-ep1-preview.mp4', 'media/podcastanya-ep2.mp4': 'media/podcastanya-ep2-preview.mp4', 'media/chumash-ep1.mp4': 'media/chumash-ep1-preview.mp4', 'media/tanya-ep1.mp4': 'media/tanya-ep1-preview.mp4', 'media/tanya-ep2.mp4': 'media/tanya-ep2-preview.mp4', 'media/chumash-ep2.mp4': 'media/chumash-ep2-preview.mp4', 'media/chumash-ep3.mp4': 'media/chumash-ep3-preview.mp4', 'media/tanya-ep3.mp4': 'media/tanya-ep3-preview.mp4' };
   const saveData = navigator.connection && navigator.connection.saveData;
   $$('.card-btn').forEach(btn => {
     const th = $('.thumb', btn), src = PREV[btn.dataset.video]; if (!src || saveData) return;
