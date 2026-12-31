@@ -1,5 +1,5 @@
 /* Kolor service worker: cache the app shell; videos stream from the network */
-const CACHE = 'kolor-v8';
+const CACHE = 'kolor-v9';
 const SHELL = ['./', 'index.html', 'accessibility.html', 'chumash.html', 'tanya.html', 'podcastanya.html', 'kolor.html', 'series.js', 'style.css', 'app.js', 'fx.js', 'cursor.js', 'manifest.webmanifest',
   'img/logo-kolor-400.png', 'img/logo-kolor-800.png', 'img/logo-podcastanya.png', 'img/icon-192.png', 'img/icon-512.png',
   'fonts/Rubik.ttf'];
