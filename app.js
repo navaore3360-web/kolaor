@@ -1,4 +1,4 @@
-/* Kolor site: sky animation, reveals, theme, player, install, accessibility widget */
+/* Kolor site: reveals, theme, player, install, accessibility widget */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,52 +13,14 @@
   const onScroll = () => top.classList.toggle('scrolled', scrollY > 30);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* sky: stars + drifting gold dust */
-  const cv = $('#sky') || document.createElement('canvas'), cx = cv.getContext('2d');
-  let W = 0, H = 0, stars = [], dust = [], raf = 0;
-  function size() {
-    const r = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
-    stars = Array.from({ length: Math.round(W * H / 5200) }, () => ({ x: Math.random() * W, y: Math.random() * H * .78, r: Math.random() * 1.6 + .4, p: Math.random() * 6, s: .6 + Math.random() * 1.6 }));
-    dust = Array.from({ length: 34 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 3.5, v: 8 + Math.random() * 20, p: Math.random() * 6, sw: 10 + Math.random() * 30 }));
-  }
-  function draw(t) {
-    t /= 1000; cx.clearRect(0, 0, W, H);
-    const light = root.getAttribute('data-theme') === 'light';
-    for (const s of stars) {
-      const a = .35 + .65 * (.5 + .5 * Math.sin(t * s.s + s.p));
-      cx.fillStyle = light ? `rgba(184,134,46,${a * .55})` : `rgba(255,240,200,${a})`;
-      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill();
-    }
-    cx.globalCompositeOperation = light ? 'source-over' : 'lighter';
-    for (const d of dust) {
-      const y = ((d.y - t * d.v) % H + H) % H, x = d.x + Math.sin(t * .5 + d.p) * d.sw;
-      const g = cx.createRadialGradient(x, y, 0, x, y, d.r * 4);
-      g.addColorStop(0, `rgba(242,195,94,${.55 + .35 * Math.sin(t * 2 + d.p)})`); g.addColorStop(1, 'rgba(242,195,94,0)');
-      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, d.r * 4, 0, 7); cx.fill();
-    }
-    cx.globalCompositeOperation = 'source-over';
-    if (!reduced()) raf = requestAnimationFrame(draw);
-  }
-  function startSky() { cancelAnimationFrame(raf); size(); reduced() ? draw(0) : (raf = requestAnimationFrame(draw)) }
-  addEventListener('resize', startSky); startSky();
-
-  /* parallax hills on pointer/scroll */
-  const hills = $$('.hills path');
-  function parallax(px, py) {
-    if (reduced()) return;
-    hills.forEach((h, i) => h.style.transform = `translate(${px * (i + 1) * 6}px, ${py * (i + 1) * 3}px)`);
-  }
-  addEventListener('pointermove', e => parallax(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5), { passive: true });
-
   /* reveal on scroll */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });
-  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.closest('.hero') ? .9 + (i % 4) * .18 : (i % 4) * .08) + 's'; io.observe(el) });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = ((i % 4) * .06) + 's'; io.observe(el) });
 
   /* theme */
   const themeBtn = $('#themeBtn');
   function setThemeLabel() { const light = root.getAttribute('data-theme') === 'light'; themeBtn.setAttribute('aria-label', light ? 'מעבר למצב כהה' : 'מעבר למצב בהיר'); $('meta[name="theme-color"]').content = light ? '#F9EFE1' : '#0B1636' }
-  themeBtn.addEventListener('click', () => { const n = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; root.setAttribute('data-theme', n); store.set('kolor_theme', n); setThemeLabel(); say(n === 'light' ? 'מצב בהיר' : 'מצב כהה'); if (reduced()) draw(0) });
+  themeBtn.addEventListener('click', () => { const n = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; root.setAttribute('data-theme', n); store.set('kolor_theme', n); setThemeLabel(); say(n === 'light' ? 'מצב בהיר' : 'מצב כהה') });
   setThemeLabel();
 
   /* filters */
@@ -122,7 +84,7 @@
     $$('[data-a11y]').forEach(b => { const k = b.dataset.a11y; if (NAMES[k]) b.setAttribute('aria-pressed', !!prefs[k]) });
     const tb = $('[data-a11y="text"] b'); if (tb) tb.textContent = (prefs.text || 100) + '%';
     $('[data-a11y="text"]').setAttribute('aria-label', 'גודל טקסט: ' + (prefs.text || 100) + ' אחוז');
-    store.set(KEY, JSON.stringify(prefs)); startSky();
+    store.set(KEY, JSON.stringify(prefs));
   }
   $$('[data-a11y]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.a11y;

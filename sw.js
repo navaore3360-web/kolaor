@@ -1,8 +1,8 @@
 /* Kolor service worker: cache the app shell; videos stream from the network */
-const CACHE = 'kolor-v7';
-const SHELL = ['./', 'index.html', 'accessibility.html', 'chumash.html', 'tanya.html', 'podcastanya.html', 'kolor.html', 'series.js', 'style.css', 'app.js', 'fx.js', 'cursor.js', 'intro.js', 'manifest.webmanifest',
-  'img/logo-kolor.png', 'img/logo-podcastanya.png', 'img/icon-192.png', 'img/icon-512.png',
-  'fonts/Fredoka.ttf', 'fonts/Heebo.ttf'];
+const CACHE = 'kolor-v8';
+const SHELL = ['./', 'index.html', 'accessibility.html', 'chumash.html', 'tanya.html', 'podcastanya.html', 'kolor.html', 'series.js', 'style.css', 'app.js', 'fx.js', 'cursor.js', 'manifest.webmanifest',
+  'img/logo-kolor-400.png', 'img/logo-kolor-800.png', 'img/logo-podcastanya.png', 'img/icon-192.png', 'img/icon-512.png',
+  'fonts/Rubik.ttf'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kolor-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
 self.addEventListener('fetch', e => {
