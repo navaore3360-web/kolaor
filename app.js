@@ -43,12 +43,11 @@
   function startSky() { cancelAnimationFrame(raf); size(); reduced() ? draw(0) : (raf = requestAnimationFrame(draw)) }
   addEventListener('resize', startSky); startSky();
 
-  /* parallax hills + logo on pointer/scroll */
-  const hills = $$('.hills path'), stage = $('.logo-stage');
+  /* parallax hills on pointer/scroll */
+  const hills = $$('.hills path');
   function parallax(px, py) {
     if (reduced()) return;
     hills.forEach((h, i) => h.style.transform = `translate(${px * (i + 1) * 6}px, ${py * (i + 1) * 3}px)`);
-    if (stage) stage.style.translate = `${px * -10}px ${py * -8}px`;
   }
   addEventListener('pointermove', e => parallax(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5), { passive: true });
 

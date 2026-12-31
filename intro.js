@@ -1,13 +1,10 @@
-/* Kolor intro + interactive logo + cursor effects.
+/* Kolor intro.
    - Intro: thousands of light particles spiral out of a single point, assemble into the logo, flash + shockwave, real logo lands.
-   - Logo: hover makes it dissolve into particles that flee the cursor; click/tap explodes it, then it rebuilds itself.
-   - Cursor: gold dot + lagging ring (grows on buttons, says "צפו" on episodes), glowing ribbon trail, click ripples, hero spotlight.
    All of it is skipped with the "stop animations" toggle or prefers-reduced-motion. */
 (function () {
   const root = document.documentElement;
   const reduced = () => root.classList.contains('a11y-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(pointer: fine)').matches;
-  const img = document.querySelector('.logo-img'), stage = document.querySelector('.logo-stage'), hero = document.querySelector('.hero');
+  const img = document.querySelector('.logo-img');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const eo = t => 1 - Math.pow(1 - t, 3);
@@ -99,96 +96,4 @@
       requestAnimationFrame(frame);
     }
   }
-
-  /* ================= LIVING LOGO (hover = dissolve, click = explode) ================= */
-  if (stage && img) {
-    const cv = document.createElement('canvas'); cv.className = 'logo-px'; cv.setAttribute('aria-hidden', 'true'); stage.appendChild(cv);
-    const g = cv.getContext('2d'); let P = [], w = 0, sz = 3, raf = 0, mx = -1e4, my = -1e4, inside = false, calm = 0;
-    function build() {
-      w = img.offsetWidth; const h = img.offsetHeight; if (!w || !h) return false;
-      const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const step = w < 520 ? 2 : 3; sz = step + 1;
-      P = sample(w, h, step).map(p => ({ hx: p.x, hy: p.y, x: p.x, y: p.y, vx: 0, vy: 0, c: p.c }));
-      return P.length > 0;
-    }
-    addEventListener('resize', () => { P = [] });
-    function wake() { if (reduced()) return false; if (!P.length && !build()) return false; stage.classList.add('px-on'); if (!raf) raf = requestAnimationFrame(tick); return true }
-    function tick() {
-      const R = Math.max(70, w * .11), R2 = R * R; let moving = 0; const h = cv.height;
-      g.clearRect(0, 0, w, h); let last = '';
-      for (const p of P) {
-        if (inside) { const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy; if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 5.5; p.vx += dx / d * f + (Math.random() - .5); p.vy += dy / d * f + (Math.random() - .5) } }
-        p.vx += (p.hx - p.x) * .055; p.vy += (p.hy - p.y) * .055; p.vx *= .84; p.vy *= .84; p.x += p.vx; p.y += p.vy;
-        if (Math.abs(p.vx) + Math.abs(p.vy) > .08 || Math.abs(p.hx - p.x) + Math.abs(p.hy - p.y) > .6) moving++;
-        if (p.c !== last) { g.fillStyle = p.c; last = p.c }
-        g.fillRect(p.x, p.y, sz, sz);
-      }
-      calm = moving ? 0 : calm + 1;
-      if (!inside && calm > 8) { stage.classList.remove("px-on"); raf = 0; return }
-      raf = requestAnimationFrame(tick);
-    }
-    const local = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * (w / (r.width || 1)), (e.clientY - r.top) * (w / (r.width || 1))] };
-    if (fine) addEventListener('pointermove', e => {
-      if (root.classList.contains('intro')) return;
-      const r = img.getBoundingClientRect(), pad = 30;
-      const now = e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
-      if (now) { [mx, my] = local(e); inside = true; wake() } else if (inside) { inside = false; mx = my = -1e4 }
-    }, { passive: true });
-    stage.addEventListener('pointerdown', e => {
-      if (!wake()) return; const [x, y] = local(e);
-      P.forEach(p => { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, s = 14 + Math.random() * 26; p.vx += dx / d * s; p.vy += dy / d * s - 4 });
-      if (window.kolorBurst) window.kolorBurst(e.clientX, e.clientY, 40);
-      if (e.pointerType !== 'mouse') { inside = false }
-    });
-    stage.style.cursor = 'pointer';
-  }
-
-  /* ================= CURSOR, TRAIL, RIPPLES, SPOTLIGHT (mouse only) ================= */
-  if (!fine) return;
-  const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
-  cur.innerHTML = '<i class="cur-dot"></i><i class="cur-ring"><b></b></i>'; document.body.appendChild(cur);
-  const dot = cur.querySelector('.cur-dot'), ring = cur.querySelector('.cur-ring'), label = ring.querySelector('b');
-  const tr = document.createElement('canvas'); tr.className = 'trail'; tr.setAttribute('aria-hidden', 'true'); document.body.appendChild(tr);
-  const tg = tr.getContext('2d'); let pts = [], trRaf = 0;
-  const sizeTr = () => { const d = Math.min(devicePixelRatio || 1, 2); tr.width = innerWidth * d; tr.height = innerHeight * d; tg.setTransform(d, 0, 0, d, 0, 0) };
-  addEventListener('resize', sizeTr); sizeTr();
-  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, shown = false, loop = 0;
-  root.classList.add('has-cur');
-  function follow() {
-    rx += (x - rx) * .2; ry += (y - ry) * .2;
-    dot.style.transform = `translate(${x}px,${y}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`;
-    loop = Math.abs(x - rx) + Math.abs(y - ry) > .3 ? requestAnimationFrame(follow) : 0;
-  }
-  function drawTrail() {
-    const now = performance.now(); pts = pts.filter(p => now - p.t < 380);
-    tg.clearRect(0, 0, innerWidth, innerHeight);
-    const light = root.getAttribute('data-theme') === 'light';
-    tg.globalCompositeOperation = light ? 'source-over' : 'lighter'; tg.lineCap = 'round';
-    for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1], b = pts[i], k = 1 - (now - b.t) / 380;
-      tg.strokeStyle = light ? `rgba(122,30,74,${k * .55})` : `rgba(242,195,94,${k * .8})`; tg.lineWidth = 1 + k * 9;
-      tg.beginPath(); tg.moveTo(a.x, a.y); tg.lineTo(b.x, b.y); tg.stroke();
-      if (!light && k > .5) { tg.strokeStyle = `rgba(255,250,230,${(k - .5) * .9})`; tg.lineWidth = k * 3; tg.stroke() }
-    }
-    trRaf = pts.length > 1 ? requestAnimationFrame(drawTrail) : (tg.clearRect(0, 0, innerWidth, innerHeight), 0);
-  }
-  addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    x = e.clientX; y = e.clientY; if (!shown) { shown = true; rx = x; ry = y; cur.classList.add('on') }
-    if (!loop) loop = requestAnimationFrame(follow);
-    if (!reduced()) { pts.push({ x, y, t: performance.now() }); if (!trRaf) trRaf = requestAnimationFrame(drawTrail) }
-    const el = e.target.closest ? e.target.closest('a,button,.card-btn,[role="button"],.logo-stage') : null;
-    cur.classList.toggle('hot', !!el);
-    const card = e.target.closest ? e.target.closest('.card-btn') : null;
-    cur.classList.toggle('watch', !!card); label.textContent = card ? 'צפו ▶' : '';
-    if (hero) { const r = hero.getBoundingClientRect(); if (y < r.bottom) { hero.style.setProperty('--sx', x - r.left + 'px'); hero.style.setProperty('--sy', y - r.top + 'px') } }
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => { cur.classList.remove('on'); shown = false });
-  addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse') return;
-    cur.classList.add('press'); setTimeout(() => cur.classList.remove('press'), 160);
-    if (reduced()) return;
-    const s = document.createElement('span'); s.className = 'ripple'; s.setAttribute('aria-hidden', 'true'); s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
-    document.body.appendChild(s); setTimeout(() => s.remove(), 700);
-  });
 })();

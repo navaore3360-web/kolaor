@@ -1,6 +1,6 @@
 /* Kolor service worker: cache the app shell; videos stream from the network */
-const CACHE = 'kolor-v6';
-const SHELL = ['./', 'index.html', 'accessibility.html', 'chumash.html', 'tanya.html', 'podcastanya.html', 'kolor.html', 'series.js', 'style.css', 'app.js', 'fx.js', 'intro.js', 'manifest.webmanifest',
+const CACHE = 'kolor-v7';
+const SHELL = ['./', 'index.html', 'accessibility.html', 'chumash.html', 'tanya.html', 'podcastanya.html', 'kolor.html', 'series.js', 'style.css', 'app.js', 'fx.js', 'cursor.js', 'intro.js', 'manifest.webmanifest',
   'img/logo-kolor.png', 'img/logo-podcastanya.png', 'img/icon-192.png', 'img/icon-512.png',
   'fonts/Fredoka.ttf', 'fonts/Heebo.ttf'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())) });
